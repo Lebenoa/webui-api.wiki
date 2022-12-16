@@ -83,9 +83,9 @@ func main() {
 
 ```
 
-The output should be like this
-
-![image](https://user-images.githubusercontent.com/76484203/207892808-dbe685d6-5933-4cf1-a925-b5dd2797b407.png)
+> Expected Output
+> 
+> ![image](https://user-images.githubusercontent.com/76484203/207892808-dbe685d6-5933-4cf1-a925-b5dd2797b407.png)
 
 and you'll have file named "Image (0).png" in your root folder
 
@@ -126,7 +126,47 @@ func main() {
 }
 ```
 
-Expect Output
-
+> Expect Output
 >
-![image](https://user-images.githubusercontent.com/76484203/207952022-bca9571a-55d4-4bf5-9267-e18fe7417c30.png)
+> ![image](https://user-images.githubusercontent.com/76484203/207952022-bca9571a-55d4-4bf5-9267-e18fe7417c30.png)
+
+### Get Available Models (sd-models)
+
+```go
+package main
+
+import (
+	"fmt"
+	"os"
+	"strings"
+	"text/tabwriter"
+
+	"github.com/Meonako/webui-api"
+)
+
+func main() {
+	API := api.New(api.Config{
+		UseDefault: true,
+	})
+
+	result, err := API.SDModels()
+	if err != nil {
+		panic(err)
+	}
+
+	writer := tabwriter.NewWriter(os.Stdout, 1, 1, 3, ' ', 0)
+	for _, value := range result {
+		fmt.Fprintf(writer, "Title\t|\t%v\n", value.Title)
+		fmt.Fprintf(writer, "Model Name\t|\t%v\n", value.ModelName)
+		fmt.Fprintf(writer, "Hash\t|\t%v\n", value.Hash)
+		fmt.Fprintf(writer, "Filename\t|\t%v\n", value.Filename)
+		fmt.Fprintf(writer, "Config\t|\t%v\n\n%v\n", value.Config, strings.Repeat("-", 45))
+	}
+	writer.Flush()
+}
+
+```
+
+> Expected Output
+> 
+> ![image](https://user-images.githubusercontent.com/76484203/208024159-d9f18fc9-e376-42fe-ba09-f7d0eb93bcff.png)
