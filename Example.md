@@ -1,4 +1,4 @@
-### Txt2Img Example
+## Txt2Img Example
 
 ```go
 package main
@@ -84,89 +84,178 @@ func main() {
 ```
 
 > Expected Output
-> 
-> ![image](https://user-images.githubusercontent.com/76484203/207892808-dbe685d6-5933-4cf1-a925-b5dd2797b407.png)
-
-and you'll have file named "Image (0).png" in your root folder
-
-### Progress Example
-
-```go
-package main
-
-import (
-	"fmt"
-	"os"
-	"text/tabwriter"
-
-	"github.com/Meonako/webui-api"
-)
-
-func main() {
-	API := api.New(api.Config{
-		UseDefault: true,
-	})
-
-	progress, err := API.Progress()
-	if err != nil {
-		panic(err)
-	}
-
-	writer := tabwriter.NewWriter(os.Stdout, 1, 1, 3, ' ', 0)
-	fmt.Fprintf(writer, "Progress\t|\t%v\n", progress.GetProgress(""))
-	fmt.Fprintf(writer, "ETA Name\t|\t%v\n", progress.GetETA())
-	fmt.Fprintf(writer, "Current Steps\t|\t%v\n", progress.State.CurrentStep)
-	fmt.Fprintf(writer, "Target Sampling Steps\t|\t%v\n", progress.State.TargetSamplingSteps)
-	fmt.Fprintf(writer, "Job\t|\t%v\n", progress.State.Job)
-	fmt.Fprintf(writer, "Job No\t|\t%v\n", progress.State.JobNo)
-	fmt.Fprintf(writer, "Job Count\t|\t%v\n", progress.State.JobCount)
-	fmt.Fprintf(writer, "Interrupted\t|\t%v\n", progress.State.Interrupted)
-	fmt.Fprintf(writer, "Skipped\t|\t%v\n", progress.State.Skipped)
-	writer.Flush()
-}
-```
-
-> Expect Output
 >
-> ![image](https://user-images.githubusercontent.com/76484203/207952022-bca9571a-55d4-4bf5-9267-e18fe7417c30.png)
+> > ![image](https://user-images.githubusercontent.com/76484203/207892808-dbe685d6-5933-4cf1-a925-b5dd2797b407.png)
+> 
+> > File named "Image (0).png"
 
-### Get Available Models (sd-models)
+## Img2Img Example
+
+***Need any image file named*** `original.png`
 
 ```go
 package main
 
 import (
-	"fmt"
-	"os"
-	"strings"
-	"text/tabwriter"
+    "fmt"
+    "image/png"
+    "os"
+    "strings"
+    "text/tabwriter"
 
-	"github.com/Meonako/webui-api"
+    "github.com/Meonako/webui-api"
+    "github.com/Meonako/webui-api/img2img"
 )
 
 func main() {
-	API := api.New(api.Config{
-		UseDefault: true,
-	})
+    API := api.New(api.Config{
+        UseDefault: true,
+    })
 
-	result, err := API.SDModels()
-	if err != nil {
-		panic(err)
-	}
+    imageData, err := img2img.ReadFromFile("original.png")
+    if err != nil {
+        panic(err)
+    }
 
-	writer := tabwriter.NewWriter(os.Stdout, 1, 1, 3, ' ', 0)
-	for _, value := range result {
-		fmt.Fprintf(writer, "Title\t|\t%v\n", value.Title)
-		fmt.Fprintf(writer, "Model Name\t|\t%v\n", value.ModelName)
-		fmt.Fprintf(writer, "Hash\t|\t%v\n", value.Hash)
-		fmt.Fprintf(writer, "Filename\t|\t%v\n", value.Filename)
-		fmt.Fprintf(writer, "Config\t|\t%v\n\n%v\n", value.Config, strings.Repeat("-", 45))
-	}
-	writer.Flush()
+    result, err := API.Image2Image(api.Img2Img{
+        InitImages: []string{
+            imageData,
+        },
+        ResizeMode: img2img.RESIZE_MODE.RESIZE_AND_FILL,
+        Prompt:     "solo, cute, innocent, blush, girly, blue hair, Unicorn",
+        NegativePrompt: api.BuildPrompt(
+            "sketch by bad-artist", "lowres", "bad anatomy", "bad hands",
+            "text", "error", "missing fingers", "extra digit", "fewer digits",
+            "cropped", "worst quality", "low quality", "normal quality",
+            "jpeg artifaces", "signature", "watermark", "username", "blurry", "artist name",
+        ),
+        Seed: 123123,
+    })
+    if err != nil {
+        panic(err)
+    }
+
+    writer := tabwriter.NewWriter(os.Stdout, 1, 1, 3, ' ', 0)
+    fmt.Fprintf(writer, "Prompt\t|\t%v\n", result.Parameters.Prompt)
+    fmt.Fprintf(writer, "Negative Prompt\t|\t%v\n", result.Parameters.NegativePrompt)
+    fmt.Fprintf(writer, "Steps\t|\t%v\n", result.Parameters.Steps)
+    fmt.Fprintf(writer, "Denoising Strength\t|\t%v\n", result.Parameters.DenoisingStrength)
+    fmt.Fprintf(writer, "CFG Scale\t|\t%v\n", result.Parameters.CFGScale)
+    fmt.Fprintf(writer, "Sampler\t|\t%v\n", result.Parameters.SamplerName)
+    fmt.Fprintf(writer, "Width\t|\t%v\n", result.Parameters.Width)
+    fmt.Fprintf(writer, "Height\t|\t%v\n\n%v\n", result.Parameters.Height, strings.Repeat("-", 45))
+    writer.Flush()
+
+    images, err := result.MakeBytesReader()
+    if err != nil {
+        panic(err)
+    }
+
+    for index, image := range images {
+        file, err := os.OpenFile(fmt.Sprintf("result (%v).png", index), os.O_WRONLY|os.O_CREATE, 0777)
+        if err != nil {
+            panic(err)
+        }
+        defer file.Close()
+
+        img, err := png.Decode(image)
+        if err != nil {
+            panic(err)
+        }
+
+        err = png.Encode(file, img)
+        if err != nil {
+            panic(err)
+        }
+    }
 }
 
 ```
 
 > Expected Output
+>
+> > ![image](https://user-images.githubusercontent.com/76484203/208246604-01cc4f32-afb9-4b4a-8993-9c98b1e51eaa.png)
+>
+> > File named "result (0).png"
+
+
+## Progress Example
+
+```go
+package main
+
+import (
+    "fmt"
+    "os"
+    "text/tabwriter"
+
+    "github.com/Meonako/webui-api"
+)
+
+func main() {
+    API := api.New(api.Config{
+        UseDefault: true,
+    })
+
+    progress, err := API.Progress()
+    if err != nil {
+        panic(err)
+    }
+
+    writer := tabwriter.NewWriter(os.Stdout, 1, 1, 3, ' ', 0)
+    fmt.Fprintf(writer, "Progress\t|\t%v\n", progress.GetProgress(""))
+    fmt.Fprintf(writer, "ETA Name\t|\t%v\n", progress.GetETA())
+    fmt.Fprintf(writer, "Current Steps\t|\t%v\n", progress.State.CurrentStep)
+    fmt.Fprintf(writer, "Target Sampling Steps\t|\t%v\n", progress.State.TargetSamplingSteps)
+    fmt.Fprintf(writer, "Job\t|\t%v\n", progress.State.Job)
+    fmt.Fprintf(writer, "Job No\t|\t%v\n", progress.State.JobNo)
+    fmt.Fprintf(writer, "Job Count\t|\t%v\n", progress.State.JobCount)
+    fmt.Fprintf(writer, "Interrupted\t|\t%v\n", progress.State.Interrupted)
+    fmt.Fprintf(writer, "Skipped\t|\t%v\n", progress.State.Skipped)
+    writer.Flush()
+}
+```
+
+> Expect Output
+>
+> > ![image](https://user-images.githubusercontent.com/76484203/207952022-bca9571a-55d4-4bf5-9267-e18fe7417c30.png)
+
+## Get Available Models (sd-models)
+
+```go
+package main
+
+import (
+    "fmt"
+    "os"
+    "strings"
+    "text/tabwriter"
+
+    "github.com/Meonako/webui-api"
+)
+
+func main() {
+    API := api.New(api.Config{
+        UseDefault: true,
+    })
+
+    result, err := API.SDModels()
+    if err != nil {
+        panic(err)
+    }
+
+    writer := tabwriter.NewWriter(os.Stdout, 1, 1, 3, ' ', 0)
+    for _, value := range result {
+        fmt.Fprintf(writer, "Title\t|\t%v\n", value.Title)
+        fmt.Fprintf(writer, "Model Name\t|\t%v\n", value.ModelName)
+        fmt.Fprintf(writer, "Hash\t|\t%v\n", value.Hash)
+        fmt.Fprintf(writer, "Filename\t|\t%v\n", value.Filename)
+        fmt.Fprintf(writer, "Config\t|\t%v\n\n%v\n", value.Config, strings.Repeat("-", 45))
+    }
+    writer.Flush()
+}
+```
+
+> Expected Output
 > 
-> ![image](https://user-images.githubusercontent.com/76484203/208024159-d9f18fc9-e376-42fe-ba09-f7d0eb93bcff.png)
+> > ![image](https://user-images.githubusercontent.com/76484203/208024159-d9f18fc9-e376-42fe-ba09-f7d0eb93bcff.png)
