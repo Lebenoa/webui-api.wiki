@@ -7,8 +7,9 @@ import (
     "fmt"
     "image/png"
     "os"
-    "github.com/Meonako/webui-api"
     "text/tabwriter"
+    
+    "github.com/Meonako/webui-api"
 )
 
 func main() {
@@ -105,6 +106,7 @@ import (
 
     "github.com/Meonako/webui-api"
     "github.com/Meonako/webui-api/img2img"
+    "github.com/Meonako/webui-api/utils"
 )
 
 func main() {
@@ -112,7 +114,7 @@ func main() {
         UseDefault: true,
     })
 
-    imageData, err := img2img.ReadFromFile("original.png")
+    imageData, err := utils.Base64FromFile("original.png")
     if err != nil {
         panic(err)
     }
