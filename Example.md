@@ -180,6 +180,43 @@ func main() {
 >
 > > File named "result (0).png"
 
+## PNG Info
+
+***Need any image file named "original.png"***
+
+```go
+package main
+
+import (
+    "fmt"
+
+    "github.com/Meonako/webui-api"
+    "github.com/Meonako/webui-api/utils"
+)
+
+func main() {
+    API := api.New(api.Config{
+        UseDefault: true,
+    })
+
+    imageData, err := utils.Base64FromFile("original.png")
+    if err != nil {
+        panic(err)
+    }
+
+    result, err := API.PNGInfo(imageData)
+    if err != nil {
+        panic(err)
+    }
+
+    fmt.Println(result)
+}
+
+```
+
+> Expected Output
+>
+> > ![image](https://user-images.githubusercontent.com/76484203/208376918-6294255f-ff32-4ee3-9ea8-487f931a31c7.png)
 
 ## Progress Example
 
