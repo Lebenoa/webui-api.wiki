@@ -180,9 +180,72 @@ func main() {
 >
 > > File named "result (0).png"
 
+## Extra Single
+
+***Need any image file named*** `original.png`
+```go
+package main
+
+import (
+    "fmt"
+    "os"
+    "text/tabwriter"
+
+    "github.com/Meonako/webui-api"
+    "github.com/Meonako/webui-api/extra"
+    "github.com/Meonako/webui-api/utils"
+)
+
+func main() {
+    API := api.New(api.Config{
+        UseDefault: true,
+    })
+
+    fmt.Println("Reading image data...")
+    imageData, err := utils.Base64FromFile("original.png")
+    if err != nil {
+        panic(err)
+    }
+
+    params := api.ExtraSingleImage{
+        ResizeMode:      extra.ResizeMode.SCALE_BY,       // 0 || 1
+        UpscalingResize: 4,                               // Only use when ResizeMode = ScaleBy (0)
+        Upscaler1:       extra.R_ESRGAN_4x_PLUS_ANIME_6B, // if you want to, you can use "extra.Model.R_ESRGAN_4x_PLUS_ANIME_6B" or the camelCase one
+        Image:           imageData,
+    }
+
+    fmt.Println("Sending to API with params...")
+    writer := tabwriter.NewWriter(os.Stdout, 1, 1, 3, ' ', 0)
+    fmt.Fprintf(writer, "\tResize Mode: \t %v\n", params.ResizeMode)
+    fmt.Fprintf(writer, "\tUpscaling Resize: \t %v\n", params.UpscalingResize)
+    fmt.Fprintf(writer, "\tUpscaler: \t %v\n", params.Upscaler1)
+    writer.Flush()
+    result, err := API.ExtraSingleImage(params)
+    if err != nil {
+        panic(err)
+    }
+
+    fmt.Println("Decoding...")
+    fileBytes, err := result.DecodeImage()
+    if err != nil {
+        panic(err)
+    }
+
+    fmt.Println("Saving...")
+    file, err := os.OpenFile("upscaled.png", os.O_WRONLY|os.O_CREATE, 0777)
+    if err != nil {
+        panic(err)
+    }
+    defer file.Close()
+
+    file.Write(fileBytes)
+}
+
+```
+
 ## PNG Info
 
-***Need any image file named "original.png"***
+***Need any image file named*** `original.png`
 
 ```go
 package main
