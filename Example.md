@@ -1,4 +1,4 @@
-## Txt2Img Example
+## Txt2Img (Text-To-Image)
 
 ```go
 package main
@@ -90,7 +90,7 @@ func main() {
 > 
 > > File named "Image (0).png"
 
-## Img2Img Example
+## Img2Img (Image-To-Image)
 
 ***Need any image file named*** `original.png`
 
@@ -180,7 +180,7 @@ func main() {
 >
 > > File named "result (0).png"
 
-## Extra Single
+## Extra Single (Upscale & Face Restoration)
 
 ***Need any image file named*** `original.png`
 ```go
@@ -243,7 +243,7 @@ func main() {
 
 ```
 
-## PNG Info
+## PNG Info (Generation Parameters in image)
 
 ***Need any image file named*** `original.png`
 
@@ -282,7 +282,7 @@ func main() {
 > > When contains any generation parameters
 > > ![image](https://user-images.githubusercontent.com/76484203/208376918-6294255f-ff32-4ee3-9ea8-487f931a31c7.png)
 
-## Progress Example
+## Progress (Generation Progress)
 
 ```go
 package main
@@ -323,7 +323,7 @@ func main() {
 >
 > > ![image](https://user-images.githubusercontent.com/76484203/207952022-bca9571a-55d4-4bf5-9267-e18fe7417c30.png)
 
-## Get Available Models (sd-models)
+## SD-Models (Get Avaiable Stable Diffusion Models)
 
 ```go
 package main
