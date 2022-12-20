@@ -240,8 +240,13 @@ func main() {
 
     file.Write(fileBytes)
 }
-
 ```
+
+> Expected Output
+> > File named `upscaled.png`
+>
+> > ![image](https://user-images.githubusercontent.com/76484203/208659849-76630116-e992-47cd-b140-f2b5f212d94a.png)
+
 
 ## PNG Info (Generation Parameters in image)
 
