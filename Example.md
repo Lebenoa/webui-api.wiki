@@ -247,6 +247,94 @@ func main() {
 >
 > > ![image](https://user-images.githubusercontent.com/76484203/208659849-76630116-e992-47cd-b140-f2b5f212d94a.png)
 
+## Extra Batch (Upscale & Face Restoration)
+
+***Need 3 image file named*** `orignal1.png`, `original2.png` and `original3.png`
+
+```go
+package main
+
+import (
+    "fmt"
+    "os"
+
+    "github.com/Meonako/webui-api"
+    "github.com/Meonako/webui-api/extra"
+    "github.com/Meonako/webui-api/sampler"
+)
+
+func main() {
+    API := api.New(api.Config{
+        UseDefault:     true,
+        DefaultSampler: sampler.EULER,
+        DefaultSteps:   20,
+        DefaultHeight:  768,
+    })
+
+    images, err := extra.BuildBatchFromFiles("original1.png", "original2.png", "original3.png")
+    pif(err)
+
+    params := &api.ExtraBatchImages{
+        // ImagesList: []api.ImageData{
+        // 	{Data: "data:image/png;base64," + utils.Base64FromFileIgnore("image.png"), Name: "1"},
+        // 	{Data: "data:image/png;base64," + utils.Base64FromFileIgnore("original.png"), Name: "2"},
+        // 	{Data: "data:image/png;base64," + utils.Base64FromFileIgnore("test.png"), Name: "3"},
+        // },
+        //
+        // ----- Above is the manual way. DON'T FORGET THE "data:image/png;base64," because WITHOUT it, the server will raise an exception. -----
+        //
+        // ImagesList: api.BuildBatch(
+        // 	utils.Base64FromFileIgnore("test.png"),     // ONLY DO THIS IF YOU'RE SO SURE THAT IT WON'T CAUSE ANY ERRORS
+        // 	utils.Base64FromFileIgnore("image.png"),    // Possible Error is from OS package where it can't access || can't find the file
+        // 	utils.Base64FromFileIgnore("original.png"), // It'll be better if you caught the error before hand
+        // ),
+        ResizeMode:        extra.ResizeMode.SCALE_BY,
+        ImagesList:        images,
+        UpscalingResize:   4,
+        Upscaler1:         extra.Model.R_ESRGAN_4x_PLUS_ANIME_6B,
+        DecodeAfterResult: true,
+    }
+
+    fmt.Println("Len:", len(params.ImagesList))
+    fmt.Println("Upscaler:", params.Upscaler1)
+
+    resp, err := API.ExtraBatchImages(params)
+    pif(err)
+
+    fmt.Println("Result:", len(resp.Images))
+    fmt.Println("Decoded Result:", len(resp.DecodedImages))
+
+    if _, err := os.Stat("result"); os.IsNotExist(err) {
+        pif(os.Mkdir("result", 0777))
+    }
+
+    for index, imageData := range resp.DecodedImages {
+        fmt.Println("Saving Index:", index)
+        writeToFile(index, imageData)
+    }
+}
+
+// Panic If Error.
+func pif(err error) {
+    if err != nil {
+        panic(err)
+    }
+}
+
+// Save image to disk.
+func writeToFile(index int, data []byte) {
+    file, err := os.OpenFile(fmt.Sprintf("result/upscaled %v.png", index), os.O_CREATE|os.O_WRONLY, 0777)
+    pif(err)
+    defer file.Close()
+
+    file.Write(data)
+}
+```
+
+> Expected Output
+> > 
+>
+> >
 
 ## PNG Info (Generation Parameters in image)
 
