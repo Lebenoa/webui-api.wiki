@@ -332,9 +332,9 @@ func writeToFile(index int, data []byte) {
 ```
 
 > Expected Output
-> > 
+> > ![image](https://user-images.githubusercontent.com/76484203/208976151-85ebec7b-9e14-439e-a70b-541a3448ee5e.png)
 >
-> >
+> > ![image](https://user-images.githubusercontent.com/76484203/208976206-58cc7026-e7c4-490e-b08e-33acaf1761cb.png)
 
 ## PNG Info (Generation Parameters in image)
 
