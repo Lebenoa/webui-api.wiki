@@ -416,7 +416,7 @@ func main() {
 >
 > > ![image](https://user-images.githubusercontent.com/76484203/207952022-bca9571a-55d4-4bf5-9267-e18fe7417c30.png)
 
-## SD-Models (Get Avaiable Stable Diffusion Models)
+## SD-Models (Get Available Stable Diffusion Models)
 
 ```go
 package main
