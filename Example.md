@@ -266,9 +266,9 @@ import (
 func main() {
     API := api.New(api.Config{
         UseDefault:     true,
-        DefaultSampler: sampler.EULER,
-        DefaultSteps:   20,
-        DefaultHeight:  768,
+        Default.Sampler: sampler.EULER,
+        Default.Steps:   20,
+        Default.Height:  768,
     })
 
     images, err := extra.BuildBatchFromFiles("original1.png", "original2.png", "original3.png")
