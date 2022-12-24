@@ -15,6 +15,7 @@ import (
 func main() {
     API := api.New(api.Config{
         UseDefault: true,
+        Default: api.DefaultValue(),
     })
 
     resp, err := API.Text2Image(api.Txt2Image{
@@ -112,6 +113,7 @@ import (
 func main() {
     API := api.New(api.Config{
         UseDefault: true,
+        Default: api.DefaultValue(),
     })
 
     imageData, err := utils.Base64FromFile("original.png")
@@ -199,6 +201,7 @@ import (
 func main() {
     API := api.New(api.Config{
         UseDefault: true,
+        Default: api.DefaultValue(),
     })
 
     fmt.Println("Reading image data...")
@@ -266,9 +269,7 @@ import (
 func main() {
     API := api.New(api.Config{
         UseDefault:     true,
-        Default.Sampler: sampler.EULER,
-        Default.Steps:   20,
-        Default.Height:  768,
+        Default: api.DefaultValue(),
     })
 
     images, err := extra.BuildBatchFromFiles("original1.png", "original2.png", "original3.png")
@@ -353,6 +354,7 @@ import (
 func main() {
     API := api.New(api.Config{
         UseDefault: true,
+        Default: api.DefaultValue(),
     })
 
     imageData, err := utils.Base64FromFile("original.png")
@@ -391,6 +393,7 @@ import (
 func main() {
     API := api.New(api.Config{
         UseDefault: true,
+        Default: api.DefaultValue(),
     })
 
     progress, err := API.Progress()
@@ -433,6 +436,7 @@ import (
 func main() {
     API := api.New(api.Config{
         UseDefault: true,
+        Default: api.DefaultValue(),
     })
 
     result, err := API.SDModels()
