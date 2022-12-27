@@ -507,25 +507,25 @@ func main() {
 package main
 
 import (
-	"fmt"
+    "fmt"
 
-	"github.com/Meonako/webui-api"
+    "github.com/Meonako/webui-api"
 )
 
 func main() {
-	API := api.New(api.Config{
-		UseDefault: true,
-		Default:    api.DefaultValue(),
-	})
+    API := api.New(api.Config{
+        UseDefault: true,
+        Default:    api.DefaultValue(),
+    })
 
-	opt, err := API.OptionsWithExtensionOptions()
-	if err != nil {
-		panic(err)
-	}
+    opt, err := API.OptionsWithExtensionOptions()
+    if err != nil {
+        panic(err)
+    }
 
-	if value, ok := opt["images_history_preload"]; ok {
-		fmt.Println(value)
-	}
+    if value, ok := opt["images_history_preload"]; ok {
+        fmt.Println(value)
+    }
 }
 ```
 
@@ -538,21 +538,21 @@ func main() {
 package main
 
 import (
-	"github.com/Meonako/webui-api"
+    "github.com/Meonako/webui-api"
 )
 
 func main() {
-	API := api.New(api.Config{
-		UseDefault: true,
-		Default:    api.DefaultValue(),
-	})
+    API := api.New(api.Config{
+        UseDefault: true,
+        Default:    api.DefaultValue(),
+    })
 
-	err := API.SetOptions(&api.Options{
-		CleanTempDirAtStart: true,
-	})
-	if err != nil {
-		panic(err)
-	}
+    err := API.SetOptions(&api.Options{
+        CleanTempDirAtStart: true,
+    })
+    if err != nil {
+        panic(err)
+    }
 }
 ```
 
@@ -564,21 +564,21 @@ func main() {
 package main
 
 import (
-	"github.com/Meonako/webui-api"
+    "github.com/Meonako/webui-api"
 )
 
 func main() {
-	API := api.New(api.Config{
-		UseDefault: true,
-		Default:    api.DefaultValue(),
-	})
+    API := api.New(api.Config{
+        UseDefault: true,
+        Default:    api.DefaultValue(),
+    })
 
-	err := API.SetOptionsWithExtensionOptions(api.Opt{
-		"images_history_preload": true,
-	})
-	if err != nil {
-		panic(err)
-	}
+    err := API.SetOptionsWithExtensionOptions(api.Opt{
+        "images_history_preload": true,
+    })
+    if err != nil {
+        panic(err)
+    }
 }
 ```
 
