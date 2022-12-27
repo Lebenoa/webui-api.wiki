@@ -1,4 +1,6 @@
-## Txt2Img (Text-To-Image)
+## Txt2Img
+
+Text-To-Image
 
 ```go
 package main
@@ -91,7 +93,9 @@ func main() {
 > 
 > > File named "Image (0).png"
 
-## Img2Img (Image-To-Image)
+## Img2Img
+
+Image-To-Image
 
 ***Need any image file named*** `original.png`
 
@@ -182,7 +186,9 @@ func main() {
 >
 > > File named "result (0).png"
 
-## Extra Single (Upscale & Face Restoration)
+## Extra Single 
+
+Single Image Upscale & Face Restoration
 
 ***Need any image file named*** `original.png`
 ```go
@@ -250,7 +256,9 @@ func main() {
 >
 > > ![image](https://user-images.githubusercontent.com/76484203/208659849-76630116-e992-47cd-b140-f2b5f212d94a.png)
 
-## Extra Batch (Upscale & Face Restoration)
+## Extra Batch 
+
+Multiple Upscale & Face Restoration
 
 ***Need 3 image file named*** `orignal1.png`, `original2.png` and `original3.png`
 
@@ -337,7 +345,9 @@ func writeToFile(index int, data []byte) {
 >
 > > ![image](https://user-images.githubusercontent.com/76484203/208976206-58cc7026-e7c4-490e-b08e-33acaf1761cb.png)
 
-## PNG Info (Generation Parameters in image)
+## PNG Info
+
+Get Generation Parameters in image
 
 ***Need any image file named*** `original.png`
 
@@ -377,7 +387,9 @@ func main() {
 > > When contains any generation parameters
 > > ![image](https://user-images.githubusercontent.com/76484203/208376918-6294255f-ff32-4ee3-9ea8-487f931a31c7.png)
 
-## Progress (Generation Progress)
+## Progress 
+
+Get Generation Progress
 
 ```go
 package main
@@ -419,7 +431,9 @@ func main() {
 >
 > > ![image](https://user-images.githubusercontent.com/76484203/207952022-bca9571a-55d4-4bf5-9267-e18fe7417c30.png)
 
-## Interrupt (Stop Image Generation and return any result accumulated so far [ NOT return in API ])
+## Interrupt 
+
+Stop Image Generation and return any result accumulated so far [ NOT return in API ]
 
 ```go
 package main
@@ -446,7 +460,9 @@ func main() {
 > 
 > > Progress stop on server console
 
-## Skip (Skip processing current image and continue processing)
+## Skip
+
+Skip processing current image and continue processing
 
 ```go
 package main
@@ -471,7 +487,9 @@ func main() {
 > Expected Output
 > > None on your console or error if any
 
-## Get Options (Get Current Settings without Extension Settings)
+## Get Options
+
+Get Current Settings without Extension Settings
 
 ```go
 package main
@@ -501,7 +519,9 @@ func main() {
 > Expected Output
 > > ![image](https://user-images.githubusercontent.com/76484203/209664476-5d6727cc-f47e-4d12-b5fb-fe0c8c0c3d1f.png) or value of these options
 
-## Get Options with Extension Options (Get All Current Settings)
+## Get Options with Extension Options
+
+Get All Current Settings
 
 ```go
 package main
@@ -532,7 +552,9 @@ func main() {
 > Expected Output
 > > None or value of your settings if you have `Image Browser` extension installed
 
-## Set Options (Change Settings without Extension Settings)
+## Set Options
+
+Change Settings without Extension Settings
 
 ```go
 package main
@@ -559,7 +581,10 @@ func main() {
 > Expected Output
 > > None but you can try and change value in settings or checkout `config.json` at Web Ui root dir
 
-## Set Options with Extension (Change All Settings)
+## Set Options with Extension
+
+Change All Settings
+
 ```go
 package main
 
@@ -585,7 +610,9 @@ func main() {
 > Expected Output
 > > None but you can try and change value in settings or checkout `config.json` at Web Ui root dir
 
-## SD-Models (Get Available Stable Diffusion Models)
+## SD-Models
+
+Get Available Stable Diffusion Models
 
 ```go
 package main
