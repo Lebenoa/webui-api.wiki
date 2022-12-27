@@ -499,7 +499,7 @@ func main() {
 ```
 
 > Expected Output
-> > ![image](image.png) or value of these options
+> > ![image](https://user-images.githubusercontent.com/76484203/209664476-5d6727cc-f47e-4d12-b5fb-fe0c8c0c3d1f.png) or value of these options
 
 ## Get Options with Extension Options (Get All Current Settings)
 
