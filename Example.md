@@ -415,9 +415,175 @@ func main() {
 }
 ```
 
-> Expect Output
+> Expected Output
 >
 > > ![image](https://user-images.githubusercontent.com/76484203/207952022-bca9571a-55d4-4bf5-9267-e18fe7417c30.png)
+
+## Interrupt (Stop Image Generation and return any result accumulated so far [ NOT return in API ])
+
+```go
+package main
+
+import (
+    "github.com/Meonako/webui-api"
+)
+
+func main() {
+    API := api.New(api.Config{
+        UseDefault: true,
+        Default: api.DefaultValue(),
+    })
+
+    err := API.Interrupt()
+    if err != nil {
+        panic(err)
+    }
+}
+```
+
+> Expected Output
+> > None on your console or error if any
+> 
+> > Progress stop on server console
+
+## Skip (Skip processing current image and continue processing)
+
+```go
+package main
+
+import (
+    "github.com/Meonako/webui-api"
+)
+
+func main() {
+    API := api.New(api.Config{
+        UseDefault: true,
+        Default: api.DefaultValue(),
+    })
+
+    err := API.Skip()
+    if err != nil {
+        panic(err)
+    }
+}
+```
+
+> Expected Output
+> > None on your console or error if any
+
+## Get Options (Get Current Settings without Extension Settings)
+
+```go
+package main
+
+import (
+    "fmt"
+
+    "github.com/Meonako/webui-api"
+)
+
+func main() {
+    API := api.New(api.Config{
+        UseDefault: true,
+        Default:    api.DefaultValue(),
+    })
+
+    opt, err := API.Options()
+    if err != nil {
+        panic(err)
+    }
+
+    fmt.Println(opt.AddModelHashToInfo)
+    fmt.Println(opt.AddModelNameToInfo)
+}
+```
+
+> Expected Output
+> > ![image](image.png) or value of these options
+
+## Get Options with Extension Options (Get All Current Settings)
+
+```go
+package main
+
+import (
+	"fmt"
+
+	"github.com/Meonako/webui-api"
+)
+
+func main() {
+	API := api.New(api.Config{
+		UseDefault: true,
+		Default:    api.DefaultValue(),
+	})
+
+	opt, err := API.OptionsWithExtensionOptions()
+	if err != nil {
+		panic(err)
+	}
+
+	if value, ok := opt["images_history_preload"]; ok {
+		fmt.Println(value)
+	}
+}
+```
+
+> Expected Output
+> > None or value of your settings if you have `Image Browser` extension installed
+
+## Set Options (Change Settings without Extension Settings)
+
+```go
+package main
+
+import (
+	"github.com/Meonako/webui-api"
+)
+
+func main() {
+	API := api.New(api.Config{
+		UseDefault: true,
+		Default:    api.DefaultValue(),
+	})
+
+	err := API.SetOptions(&api.Options{
+		CleanTempDirAtStart: true,
+	})
+	if err != nil {
+		panic(err)
+	}
+}
+```
+
+> Expected Output
+> > None but you can try and change value in settings or checkout `config.json` at Web Ui root dir
+
+## Set Options with Extension (Change All Settings)
+```go
+package main
+
+import (
+	"github.com/Meonako/webui-api"
+)
+
+func main() {
+	API := api.New(api.Config{
+		UseDefault: true,
+		Default:    api.DefaultValue(),
+	})
+
+	err := API.SetOptionsWithExtensionOptions(api.Opt{
+		"images_history_preload": true,
+	})
+	if err != nil {
+		panic(err)
+	}
+}
+```
+
+> Expected Output
+> > None but you can try and change value in settings or checkout `config.json` at Web Ui root dir
 
 ## SD-Models (Get Available Stable Diffusion Models)
 
