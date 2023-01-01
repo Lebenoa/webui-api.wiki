@@ -1,8 +1,3 @@
-## Txt2Img
-
--   Upscale function
-    > Send result image to upscale
-
 ## Img2Img
 
 -   Upscale function
