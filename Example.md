@@ -431,6 +431,50 @@ func main() {
 >
 > > ![image](https://user-images.githubusercontent.com/76484203/207952022-bca9571a-55d4-4bf5-9267-e18fe7417c30.png)
 
+## Interrogate
+
+Get caption of an image
+
+***Need any image file named*** `original.png`
+```go
+package main
+
+import (
+    "fmt"
+
+    "github.com/Meonako/webui-api"
+    "github.com/Meonako/webui-api/interrogate"
+    "github.com/Meonako/webui-api/utils"
+)
+
+func main() {
+    API := api.New(api.Config{
+        UseDefault: true,
+        Default:    api.DefaultValue(),
+    })
+
+    image, err := utils.Base64FromFile("original.png")
+    pif(err)
+
+    result, err := API.Interrogate(&api.Interrogate{
+        Image: image,
+        Model: interrogate.Model.DEEPBOORU,
+    })
+    pif(err)
+
+    fmt.Println(result)
+}
+
+func pif(err error) {
+    if err != nil {
+        panic(err)
+    }
+}
+```
+
+> Expected Output
+> > ![image](https://user-images.githubusercontent.com/76484203/210160290-9072b105-aa26-4695-9b8a-087054d79eb7.png)
+
 ## Interrupt 
 
 Stop Image Generation and return any result accumulated so far [ NOT return in API ]
