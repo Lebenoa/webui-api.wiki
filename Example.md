@@ -17,7 +17,7 @@ import (
 func main() {
     API := api.New(api.Config{
         UseDefault: true,
-        Default: api.DefaultValue(),
+        Default: api.DefaultValue,
     })
 
     resp, err := API.Text2Image(api.Txt2Image{
@@ -117,7 +117,7 @@ import (
 func main() {
     API := api.New(api.Config{
         UseDefault: true,
-        Default: api.DefaultValue(),
+        Default: api.DefaultValue,
     })
 
     imageData, err := utils.Base64FromFile("original.png")
@@ -207,7 +207,7 @@ import (
 func main() {
     API := api.New(api.Config{
         UseDefault: true,
-        Default: api.DefaultValue(),
+        Default: api.DefaultValue,
     })
 
     fmt.Println("Reading image data...")
@@ -277,7 +277,7 @@ import (
 func main() {
     API := api.New(api.Config{
         UseDefault:     true,
-        Default: api.DefaultValue(),
+        Default: api.DefaultValue,
     })
 
     images, err := extra.BuildBatchFromFiles("original1.png", "original2.png", "original3.png")
@@ -364,7 +364,7 @@ import (
 func main() {
     API := api.New(api.Config{
         UseDefault: true,
-        Default: api.DefaultValue(),
+        Default: api.DefaultValue,
     })
 
     imageData, err := utils.Base64FromFile("original.png")
@@ -405,7 +405,7 @@ import (
 func main() {
     API := api.New(api.Config{
         UseDefault: true,
-        Default: api.DefaultValue(),
+        Default: api.DefaultValue,
     })
 
     progress, err := API.Progress()
@@ -450,7 +450,7 @@ import (
 func main() {
     API := api.New(api.Config{
         UseDefault: true,
-        Default:    api.DefaultValue(),
+        Default:    api.DefaultValue,
     })
 
     image, err := utils.Base64FromFile("original.png")
@@ -489,7 +489,7 @@ import (
 func main() {
     API := api.New(api.Config{
         UseDefault: true,
-        Default: api.DefaultValue(),
+        Default: api.DefaultValue,
     })
 
     err := API.Interrupt()
@@ -518,7 +518,7 @@ import (
 func main() {
     API := api.New(api.Config{
         UseDefault: true,
-        Default: api.DefaultValue(),
+        Default: api.DefaultValue,
     })
 
     err := API.Skip()
@@ -547,7 +547,7 @@ import (
 func main() {
     API := api.New(api.Config{
         UseDefault: true,
-        Default:    api.DefaultValue(),
+        Default:    api.DefaultValue,
     })
 
     opt, err := API.Options()
@@ -579,7 +579,7 @@ import (
 func main() {
     API := api.New(api.Config{
         UseDefault: true,
-        Default:    api.DefaultValue(),
+        Default:    api.DefaultValue,
     })
 
     opt, err := API.OptionsWithExtensionOptions()
@@ -610,7 +610,7 @@ import (
 func main() {
     API := api.New(api.Config{
         UseDefault: true,
-        Default:    api.DefaultValue(),
+        Default:    api.DefaultValue,
     })
 
     err := API.SetOptions(&api.Options{
@@ -639,7 +639,7 @@ import (
 func main() {
     API := api.New(api.Config{
         UseDefault: true,
-        Default:    api.DefaultValue(),
+        Default:    api.DefaultValue,
     })
 
     err := API.SetOptionsWithExtensionOptions(api.Opt{
@@ -673,7 +673,7 @@ import (
 func main() {
     API := api.New(api.Config{
         UseDefault: true,
-        Default: api.DefaultValue(),
+        Default: api.DefaultValue,
     })
 
     result, err := API.SDModels()
