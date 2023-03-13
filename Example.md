@@ -73,87 +73,62 @@ package main
 
 import (
     "fmt"
-    "image/png"
     "os"
-    "strings"
-    "text/tabwriter"
 
     "github.com/Meonako/webui-api"
-    "github.com/Meonako/webui-api/img2img"
+    "github.com/Meonako/webui-api/sampler"
     "github.com/Meonako/webui-api/utils"
 )
 
 func main() {
     API := api.New(api.Config{
-        UseDefault: true,
-        Default: api.DefaultValue,
-    })
-
-    imageData, err := utils.Base64FromFile("original.png")
-    if err != nil {
-        panic(err)
-    }
-
-    result, err := API.Image2Image(api.Img2Img{
-        InitImages: []string{
-            imageData,
+        BaseURL: "https://universe-cooperation-rankings-disk.trycloudflare.com",
+        Default: &api.Default{
+            Steps:    20,
+            Sampler:  sampler.DPM_PLUS_PLUS_2M_KARRAS,
+            Width:    384,
+            Height:   512,
+            CFGScale: 7.0,
         },
-        ResizeMode: img2img.RESIZE_MODE.RESIZE_AND_FILL,
-        Prompt:     "solo, cute, innocent, blush, girly, blue hair, Unicorn",
-        NegativePrompt: api.BuildPrompt(
-            "sketch by bad-artist", "lowres", "bad anatomy", "bad hands",
-            "text", "error", "missing fingers", "extra digit", "fewer digits",
-            "cropped", "worst quality", "low quality", "normal quality",
-            "jpeg artifaces", "signature", "watermark", "username", "blurry", "artist name",
-        ),
-        Seed: 123123,
     })
-    if err != nil {
-        panic(err)
-    }
 
-    writer := tabwriter.NewWriter(os.Stdout, 1, 1, 3, ' ', 0)
-    fmt.Fprintf(writer, "Prompt\t|\t%v\n", result.Parameters.Prompt)
-    fmt.Fprintf(writer, "Negative Prompt\t|\t%v\n", result.Parameters.NegativePrompt)
-    fmt.Fprintf(writer, "Steps\t|\t%v\n", result.Parameters.Steps)
-    fmt.Fprintf(writer, "Denoising Strength\t|\t%v\n", result.Parameters.DenoisingStrength)
-    fmt.Fprintf(writer, "CFG Scale\t|\t%v\n", result.Parameters.CFGScale)
-    fmt.Fprintf(writer, "Sampler\t|\t%v\n", result.Parameters.SamplerName)
-    fmt.Fprintf(writer, "Width\t|\t%v\n", result.Parameters.Width)
-    fmt.Fprintf(writer, "Height\t|\t%v\n\n%v\n", result.Parameters.Height, strings.Repeat("-", 45))
-    writer.Flush()
+    imageData, err := utils.Base64FromFiles("result 0.png", "result 1.png")
+    pif(err)
 
-    images, err := result.MakeBytesReader()
-    if err != nil {
-        panic(err)
-    }
+    response, err := API.Image2Image(&api.Img2Img{
+        InitImages:        imageData,
+        Prompt:            "long hair, skinny, narrow waist, medium breasts, gothic lolita",
+        NegativePrompt:    "(worst quality, low quality:1.4), simple background, white background",
+        SamplerIndex:      sampler.EULER_A,
+        Width:             768,
+        Height:            1024,
+        DenoisingStrength: 0.75,
+        BatchSize:         2,
+    })
+    pif(err)
 
-    for index, image := range images {
-        file, err := os.OpenFile(fmt.Sprintf("result (%v).png", index), os.O_WRONLY|os.O_CREATE, 0777)
-        if err != nil {
-            panic(err)
-        }
-        defer file.Close()
+    for index := range response.Images {
+        decoded, err := response.DecodeImage(index)
+        pif(err)
 
-        img, err := png.Decode(image)
-        if err != nil {
-            panic(err)
-        }
+        file, err := os.Create(fmt.Sprintf("result %v.png", index))
+        pif(err)
 
-        err = png.Encode(file, img)
-        if err != nil {
-            panic(err)
-        }
+        _, err = file.Write(decoded)
+        pif(err)
     }
 }
 
+func pif(err error) {
+    if err != nil {
+        panic(err)
+    }
+}
 ```
 
 > Expected Output
 >
-> > ![image](https://user-images.githubusercontent.com/76484203/208246604-01cc4f32-afb9-4b4a-8993-9c98b1e51eaa.png)
->
-> > File named "result (0).png"
+> > File named "result 0.png" and "result 1.png"
 
 ## Extra Single 
 
