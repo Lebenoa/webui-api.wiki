@@ -59,10 +59,8 @@ func pif(err error) {
 ```
 
 > Expected Output
->
-> > ![image](https://user-images.githubusercontent.com/76484203/207892808-dbe685d6-5933-4cf1-a925-b5dd2797b407.png)
 > 
-> > File named "Image (0).png"
+> > File named "result 0.png" and "result 1.png"
 
 ## Img2Img
 
