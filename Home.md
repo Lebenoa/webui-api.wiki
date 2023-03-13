@@ -5,7 +5,7 @@
 - [API FIX](https://github.com/Meonako/webui-api/wiki#png-info-api-fix)
 - [Examples](https://github.com/Meonako/webui-api/wiki/Example)
 
-## PNG info API fix
+## PNG info API fix [They fixed it. But I'll leave this here in case anyone want to know]
 
 When your ***image doesn't contains any generation parameters***. It raise an exception **`none is not allowed as an value`**  
 This happened because it return `None` as value when your ***image doesn't contains any generation parameters***
