@@ -82,7 +82,6 @@ import (
 
 func main() {
     API := api.New(api.Config{
-        BaseURL: "https://universe-cooperation-rankings-disk.trycloudflare.com",
         Default: &api.Default{
             Steps:    20,
             Sampler:  sampler.DPM_PLUS_PLUS_2M_KARRAS,
