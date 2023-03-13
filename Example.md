@@ -7,84 +7,55 @@ package main
 
 import (
     "fmt"
-    "image/png"
     "os"
-    "text/tabwriter"
-    
+
     "github.com/Meonako/webui-api"
+    "github.com/Meonako/webui-api/sampler"
+    "github.com/Meonako/webui-api/upscaler"
 )
 
 func main() {
     API := api.New(api.Config{
-        UseDefault: true,
-        Default: api.DefaultValue,
+        Default: &api.Default{
+            Steps:    20,
+            Sampler:  sampler.DPM_PLUS_PLUS_2M_KARRAS,
+            Width:    384,
+            Height:   512,
+            CFGScale: 7.0,
+        },
     })
 
-    resp, err := API.Text2Image(api.Txt2Image{
-        Prompt: api.BuildPrompt(
-            "solo", "cute", "adorable", "innocent",
-            "blush", "girly", "narrow waist", "absurdly long hair",
-            "(pink hair)", "hair ornament", "pink eyes", "hair flower",
-        ),
-        //
-        // Or you can pass a long string
-        //
-        // Prompt: "solo, cute, adorable, innocent, blush, girly, narrow waist, absurdly long hair, (pink hair), hair ornament, pink eyes, hair flower",
-        //
-        // Or you can do this
-        //
-        // Prompt: "solo, cute, adorable, innocent" +
-        // "blush, girly, narrow waist, absurdly long hair" +
-        // "(pink hair), hair ornament, pink eyes, hair flower",
-        //
+    response, err := API.Text2Image(&api.Txt2Image{
+        Prompt: "long hair, skinny, narrow waist, gothic lolita, twintails",
         NegativePrompt: api.BuildPrompt(
-            "sketch by bad-artist", "lowres", "bad anatomy",
-            "bad hands", "text", "error", "missing fingers",
-            "extra digit", "fewer digits", "cropped",
-            "worst quality", "low quality", "normal quality",
-            "jpeg artifacts", "signature", "watermark",
-            "username", "blurry", "simple background",
-            "(track suit)", "(jacket)", "(name tag)",
-            "(sleeveless), (shoes), (socks), hat",
-            "covered navel, clothes lift, clothes pull, (head out of frame)",
+            "(worst quality, low quality:1.4)",
+            "simple background, white background",
         ),
+        BatchSize:         2,
+        EnableHR:          true,
+        DenoisingStrength: 0.5,
+        HRScale:           2,
+        HRUpscaler:        upscaler.R_ESRGAN_4x_PLUS_ANIME_6B,
     })
-    if err != nil {
-        panic(err)
-    }
+    pif(err)
 
-    writer := tabwriter.NewWriter(os.Stdout, 1, 1, 3, ' ', 0)
-    fmt.Fprintf(writer, "Steps\t|\t%v\n", resp.Parameters.Steps)
-    fmt.Fprintf(writer, "Sampler Name\t|\t%v\n", resp.Parameters.SamplerName)
-    fmt.Fprintf(writer, "Sampler Index\t|\t%v\n", resp.Parameters.SamplerIndex)
-    fmt.Fprintf(writer, "Width\t|\t%v\n", resp.Parameters.Width)
-    fmt.Fprintf(writer, "Height\t|\t%v\n", resp.Parameters.Height)
-    writer.Flush()
+    for index := range response.Images {
+        decoded, err := response.DecodeImage(index)
+        pif(err)
 
-    readers, err := resp.MakeBytesReader()
-    if err != nil {
-        panic(err)
-    }
+        file, err := os.Create(fmt.Sprintf("result %v.png", index))
+        pif(err)
 
-    for index, reader := range readers {
-        file, err := os.OpenFile(fmt.Sprintf("Image (%v).png", index), os.O_WRONLY|os.O_CREATE, 0777)
-        if err != nil {
-            panic(err)
-        }
-        defer file.Close()
-
-        img, err := png.Decode(reader)
-        if err != nil {
-            panic(err)
-        }
-
-        err = png.Encode(file, img)
-        if err != nil {
-            panic(err)
-        }
+        _, err = file.Write(decoded)
+        pif(err)
     }
 }
 
+func pif(err error) {
+    if err != nil {
+        panic(err)
+    }
+}
 ```
 
 > Expected Output
