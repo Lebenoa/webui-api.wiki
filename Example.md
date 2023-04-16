@@ -244,62 +244,63 @@ import (
 )
 
 func main() {
-    API := api.New(api.Config{
-        UseDefault: true,
-        Default: api.DefaultValue,
-    })
+    package main
 
-    fmt.Println("Reading image data...")
-    imageData, err := utils.Base64FromFile("original.png")
-    if err != nil {
-        panic(err)
+    import (
+        "fmt"
+        "os"
+
+        "github.com/Meonako/webui-api"
+        "github.com/Meonako/webui-api/extra"
+        "github.com/Meonako/webui-api/upscaler"
+        "github.com/Meonako/webui-api/utils"
+    )
+
+    func main() {
+        API := api.New()
+
+        fmt.Println("Reading image data...")
+        imageData, err := utils.Base64FromFile("original.png")
+        pif(err)
+
+        params := api.ExtraSingleImage{
+            ResizeMode:      extra.SCALE_BY,                     // 0 || 1
+            UpscalingResize: 4,                                  // Only use when ResizeMode = ScaleBy (0)
+            Upscaler1:       upscaler.R_ESRGAN_4x_PLUS_ANIME_6B, // if you want to, you can use "extra.Model.R_ESRGAN_4x_PLUS_ANIME_6B" or the camelCase one
+            Image:           imageData,
+        }
+
+        result, err := API.ExtraSingleImage(params)
+        pif(err)
+
+        fmt.Println("Decoding...")
+        fileBytes, err := result.DecodeImage()
+        pif(err)
+
+        fmt.Println("Saving...")
+        file, err := os.OpenFile("upscaled.png", os.O_WRONLY|os.O_CREATE, 0777)
+        pif(err)
+        defer file.Close()
+
+        file.Write(fileBytes)
     }
 
-    params := api.ExtraSingleImage{
-        ResizeMode:      extra.ResizeMode.SCALE_BY,       // 0 || 1
-        UpscalingResize: 4,                               // Only use when ResizeMode = ScaleBy (0)
-        Upscaler1:       extra.R_ESRGAN_4x_PLUS_ANIME_6B, // if you want to, you can use "extra.Model.R_ESRGAN_4x_PLUS_ANIME_6B" or the camelCase one
-        Image:           imageData,
+    func pif(err error) {
+        if err != nil {
+            panic(err)
+        }
     }
-
-    fmt.Println("Sending to API with params...")
-    writer := tabwriter.NewWriter(os.Stdout, 1, 1, 3, ' ', 0)
-    fmt.Fprintf(writer, "\tResize Mode: \t %v\n", params.ResizeMode)
-    fmt.Fprintf(writer, "\tUpscaling Resize: \t %v\n", params.UpscalingResize)
-    fmt.Fprintf(writer, "\tUpscaler: \t %v\n", params.Upscaler1)
-    writer.Flush()
-    result, err := API.ExtraSingleImage(params)
-    if err != nil {
-        panic(err)
-    }
-
-    fmt.Println("Decoding...")
-    fileBytes, err := result.DecodeImage()
-    if err != nil {
-        panic(err)
-    }
-
-    fmt.Println("Saving...")
-    file, err := os.OpenFile("upscaled.png", os.O_WRONLY|os.O_CREATE, 0777)
-    if err != nil {
-        panic(err)
-    }
-    defer file.Close()
-
-    file.Write(fileBytes)
 }
 ```
 
 > Expected Output
 > > File named `upscaled.png`
->
-> > ![image](https://user-images.githubusercontent.com/76484203/208659849-76630116-e992-47cd-b140-f2b5f212d94a.png)
 
 ## Extra Batch 
 
 Multiple Upscale & Face Restoration
 
-***Need 3 image file named*** `orignal1.png`, `original2.png` and `original3.png`
+***Need 4 image file named*** `original 0.png`, `original 1.png`, `original 2.png` and `original 3.png`
 
 ```go
 package main
@@ -310,16 +311,14 @@ import (
 
     "github.com/Meonako/webui-api"
     "github.com/Meonako/webui-api/extra"
-    "github.com/Meonako/webui-api/sampler"
+    "github.com/Meonako/webui-api/upscaler"
 )
 
 func main() {
-    API := api.New(api.Config{
-        UseDefault:     true,
-        Default: api.DefaultValue,
-    })
+    API := api.New()
 
-    images, err := extra.BuildBatchFromFiles("original1.png", "original2.png", "original3.png")
+    // images := extra.BuildBatch("base-64 encoded image here", "another one here", "and so on...")
+    images, err := extra.BuildBatchFromFiles("original 0.png", "original 1.png", "original 2.png", "original 3.png")
     pif(err)
 
     params := &api.ExtraBatchImages{
@@ -331,15 +330,15 @@ func main() {
         //
         // ----- Above is the manual way. DON'T FORGET THE "data:image/png;base64," because WITHOUT it, the server will raise an exception. -----
         //
-        // ImagesList: api.BuildBatch(
+        // ImagesList: extra.BuildBatch(
         // 	utils.Base64FromFileIgnore("test.png"),     // ONLY DO THIS IF YOU'RE SO SURE THAT IT WON'T CAUSE ANY ERRORS
         // 	utils.Base64FromFileIgnore("image.png"),    // Possible Error is from OS package where it can't access || can't find the file
         // 	utils.Base64FromFileIgnore("original.png"), // It'll be better if you caught the error before hand
         // ),
-        ResizeMode:        extra.ResizeMode.SCALE_BY,
+        ResizeMode:        extra.SCALE_BY,
         ImagesList:        images,
         UpscalingResize:   4,
-        Upscaler1:         extra.Model.R_ESRGAN_4x_PLUS_ANIME_6B,
+        Upscaler1:         upscaler.R_ESRGAN_4x_PLUS_ANIME_6B,
         DecodeAfterResult: true,
     }
 
@@ -350,7 +349,6 @@ func main() {
     pif(err)
 
     fmt.Println("Result:", len(resp.Images))
-    fmt.Println("Decoded Result:", len(resp.DecodedImages))
 
     if _, err := os.Stat("result"); os.IsNotExist(err) {
         pif(os.Mkdir("result", 0777))
@@ -362,7 +360,6 @@ func main() {
     }
 }
 
-// Panic If Error.
 func pif(err error) {
     if err != nil {
         panic(err)
@@ -401,10 +398,7 @@ import (
 )
 
 func main() {
-    API := api.New(api.Config{
-        UseDefault: true,
-        Default: api.DefaultValue,
-    })
+    API := api.New()
 
     imageData, err := utils.Base64FromFile("original.png")
     if err != nil {
@@ -442,10 +436,7 @@ import (
 )
 
 func main() {
-    API := api.New(api.Config{
-        UseDefault: true,
-        Default: api.DefaultValue,
-    })
+    API := api.New()
 
     progress, err := API.Progress()
     if err != nil {
@@ -468,6 +459,7 @@ func main() {
 
 > Expected Output
 >
+> When generating image(s)
 > > ![image](https://user-images.githubusercontent.com/76484203/207952022-bca9571a-55d4-4bf5-9267-e18fe7417c30.png)
 
 ## Interrogate
@@ -487,17 +479,14 @@ import (
 )
 
 func main() {
-    API := api.New(api.Config{
-        UseDefault: true,
-        Default:    api.DefaultValue,
-    })
+    API := api.New()
 
     image, err := utils.Base64FromFile("original.png")
     pif(err)
 
     result, err := API.Interrogate(&api.Interrogate{
         Image: image,
-        Model: interrogate.Model.DEEPBOORU,
+        Model: interrogate.DEEPBOORU,
     })
     pif(err)
 
@@ -526,10 +515,7 @@ import (
 )
 
 func main() {
-    API := api.New(api.Config{
-        UseDefault: true,
-        Default: api.DefaultValue,
-    })
+    API := api.New()
 
     err := API.Interrupt()
     if err != nil {
@@ -555,10 +541,7 @@ import (
 )
 
 func main() {
-    API := api.New(api.Config{
-        UseDefault: true,
-        Default: api.DefaultValue,
-    })
+    API := api.New()
 
     err := API.Skip()
     if err != nil {
@@ -584,18 +567,19 @@ import (
 )
 
 func main() {
-    API := api.New(api.Config{
-        UseDefault: true,
-        Default:    api.DefaultValue,
-    })
+    API := api.New()
 
     opt, err := API.Options()
-    if err != nil {
-        panic(err)
-    }
+    pif(err)
 
     fmt.Println(opt.AddModelHashToInfo)
     fmt.Println(opt.AddModelNameToInfo)
+}
+
+func pif(err error) {
+    if err != nil {
+        panic(err)
+    }
 }
 ```
 
@@ -616,10 +600,7 @@ import (
 )
 
 func main() {
-    API := api.New(api.Config{
-        UseDefault: true,
-        Default:    api.DefaultValue,
-    })
+    API := api.New()
 
     opt, err := API.OptionsWithExtensionOptions()
     if err != nil {
@@ -647,10 +628,7 @@ import (
 )
 
 func main() {
-    API := api.New(api.Config{
-        UseDefault: true,
-        Default:    api.DefaultValue,
-    })
+    API := api.New()
 
     err := API.SetOptions(&api.Options{
         CleanTempDirAtStart: true,
@@ -676,10 +654,7 @@ import (
 )
 
 func main() {
-    API := api.New(api.Config{
-        UseDefault: true,
-        Default:    api.DefaultValue,
-    })
+    API := api.New()
 
     err := API.SetOptionsWithExtensionOptions(api.Opt{
         "images_history_preload": true,
@@ -710,10 +685,7 @@ import (
 )
 
 func main() {
-    API := api.New(api.Config{
-        UseDefault: true,
-        Default: api.DefaultValue,
-    })
+    API := api.New()
 
     result, err := API.SDModels()
     if err != nil {
