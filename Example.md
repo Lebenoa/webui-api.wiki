@@ -75,6 +75,7 @@ import (
 
     "github.com/Meonako/webui-api"
     "github.com/Meonako/webui-api/sampler"
+    "github.com/Meonako/webui-api/scripts"
     "github.com/Meonako/webui-api/upscaler"
 )
 
@@ -100,7 +101,31 @@ func main() {
         HRUpscaler:        upscaler.R_ESRGAN_4x_PLUS_ANIME_6B,
         HRScale:           2,
         AlwaysOnScripts: map[string]any{
-            "additional networks for generating": map[string]any{
+            // Its work the same
+            // ---------------------------------------------------
+            // "additional networks for generating": map[string]any{
+            // 	"args": []any{
+            // 		true,
+            // 		false,
+            // 		"LoRA",
+            // 		"Asuna_Medium(4f210a6ad9fa)",
+            // 		0.6,
+            // 		0.6,
+            // 	},
+            // },
+            // ---------------------------------------------------
+            // scripts.ADDITIONAL_NETWORKS: map[string]any{
+            //     "args": []any{
+            //         true,
+            //         false,
+            //         "LoRA",
+            //         "Asuna_Medium(4f210a6ad9fa)",
+            //         0.6,
+            //         0.6,
+            //     },
+            // },
+            // ---------------------------------------------------
+            scripts.ADD_NET: map[string]any{
                 "args": []any{
                     true,
                     false,
