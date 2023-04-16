@@ -62,6 +62,77 @@ func pif(err error) {
 > 
 > > File named "result 0.png" and "result 1.png"
 
+## Txt2Img with Additional Networks
+
+Text-To-Image with `Additional Networks` Extensions
+
+```go
+package main
+
+import (
+    "fmt"
+    "os"
+
+    "github.com/Meonako/webui-api"
+    "github.com/Meonako/webui-api/sampler"
+    "github.com/Meonako/webui-api/upscaler"
+)
+
+func main() {
+    API := api.New(api.Config{
+        Default: &api.Default{
+            Steps:    20,
+            Sampler:  sampler.DPM_PLUS_PLUS_2M_KARRAS,
+            Width:    384,
+            Height:   512,
+            CFGScale: 7.0,
+        },
+    })
+
+    response, err := API.Text2Image(&api.Txt2Image{
+        Prompt:            "asuna \\(blue archive\\)",
+        NegativePrompt:    "EasyNegative, paintings, sketches, (worst quality:2), (low quality:2), (normal quality:2), lowres, normal quality, ((monochrome)), ((grayscale)), skin spots, acnes, skin blemishes, age spot, glans, extra fingers, fewer fingers,bad hands,bad legs,holding,nsfw,open mouth",
+        Steps:             28,
+        BatchSize:         2,
+        BatchCount:        2,
+        EnableHR:          true,
+        DenoisingStrength: 0.5,
+        HRUpscaler:        upscaler.R_ESRGAN_4x_PLUS_ANIME_6B,
+        HRScale:           2,
+        AlwaysOnScripts: map[string]any{
+            "additional networks for generating": map[string]any{
+                "args": []any{
+                    true,
+                    false,
+                    "LoRA",
+                    "Asuna_Medium(4f210a6ad9fa)",
+                    0.6,
+                    0.6,
+                },
+            },
+        },
+    })
+    pif(err)
+
+    for index := range response.Images {
+        decoded, err := response.DecodeImage(index)
+        pif(err)
+
+        file, err := os.Create(fmt.Sprintf("result %v.png", index))
+        pif(err)
+
+        _, err = file.Write(decoded)
+        pif(err)
+    }
+}
+
+func pif(err error) {
+    if err != nil {
+        panic(err)
+    }
+}
+```
+
 ## Img2Img
 
 Image-To-Image
