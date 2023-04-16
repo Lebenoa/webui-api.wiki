@@ -1,8 +1,3 @@
-## Img2Img
-
--   Upscale function
-    > Send result image to upscale
-
 ## Options
 
 -   Easily Extendable struct
