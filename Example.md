@@ -265,8 +265,8 @@ func main() {
 
         params := api.ExtraSingleImage{
             ResizeMode:      extra.SCALE_BY,                     // 0 || 1
-            UpscalingResize: 4,                                  // Only use when ResizeMode = ScaleBy (0)
-            Upscaler1:       upscaler.R_ESRGAN_4x_PLUS_ANIME_6B, // if you want to, you can use "extra.Model.R_ESRGAN_4x_PLUS_ANIME_6B" or the camelCase one
+            UpscalingResize: 4,                                  // Only use when ResizeMode = SCALE_BY (0)
+            Upscaler1:       upscaler.R_ESRGAN_4x_PLUS_ANIME_6B,
             Image:           imageData,
         }
 
