@@ -92,12 +92,16 @@ func main() {
 
     response, err := API.Text2Image(&api.Txt2Image{
         Prompt: api.BuildPrompt(
-            "(masterpiece), (high quality), highres, 1girl, skinny, narrow waist, white pantyhose, (high resolution illustration), bishoujo, (game cg), intricate details, detailed_face",
+            "(masterpiece), (high quality), highres, (high resolution illustration), bishoujo, (game cg), intricate details, detailed_face",
+            "1girl, skinny, narrow waist, white pantyhose",
             "(white serafuku), (school uniform), (blue sailor collar), (red neckerchief), (pleated skirt)",
             "large breasts, lipgloss, hair bow, (absurdly_long_hair:1.5)",
             "beautiful sky and beautiful garden, cowboy_shot",
         ),
-        NegativePrompt:    "(KHFB, AuroraNegative), EasyNegative, badhandv4, (worst Quality, low quality:1.4), (multiple_girls:1.2), border, nsfw, skimpy, grayscale, umbrella",
+        NegativePrompt: api.BuildPrompt(
+            "(KHFB, AuroraNegative), EasyNegative, badhandv4",
+            "(worst Quality, low quality:1.4), (multiple_girls:1.2), border, nsfw, skimpy, grayscale, umbrella",
+        ),
         EnableHR:          true,
         HRScale:           2,
         HRUpscaler:        upscaler.R_ESRGAN_4x_PLUS_ANIME_6B,
