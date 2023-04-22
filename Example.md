@@ -62,6 +62,73 @@ func pif(err error) {
 > 
 > > File named "result 0.png" and "result 1.png"
 
+## Txt2Img with `OverrideSettings`
+
+Text-To-Image with specified model for this request only
+
+```go
+package main
+
+import (
+    "fmt"
+    "os"
+
+    "pg/webui-api"
+    "pg/webui-api/sampler"
+    "pg/webui-api/upscaler"
+)
+
+func main() {
+    // Currently using `realdosmix_.safetensors [0d27c62ffa]` which is a realistic model
+    API := api.New(api.Config{
+        Default: &api.Default{
+            Steps:    28,
+            Sampler:  sampler.DPM_PLUS_PLUS_2M_KARRAS,
+            Width:    384,
+            Height:   512,
+            CFGScale: 7.0,
+        },
+    })
+
+    response, err := API.Text2Image(&api.Txt2Image{
+        Prompt: api.BuildPrompt(
+            "(masterpiece), (high quality), highres, 1girl, skinny, narrow waist, white pantyhose, (high resolution illustration), bishoujo, (game cg), intricate details, detailed_face",
+            "(white serafuku), (school uniform), (blue sailor collar), (red neckerchief), (pleated skirt)",
+            "large breasts, lipgloss, hair bow, (absurdly_long_hair:1.5)",
+            "beautiful sky and beautiful garden, cowboy_shot",
+        ),
+        NegativePrompt:    "(KHFB, AuroraNegative), EasyNegative, badhandv4, (worst Quality, low quality:1.4), (multiple_girls:1.2), border, nsfw, skimpy, grayscale, umbrella",
+        EnableHR:          true,
+        HRScale:           2,
+        HRUpscaler:        upscaler.R_ESRGAN_4x_PLUS_ANIME_6B,
+        DenoisingStrength: 0.5,
+        OverrideSettings: map[string]any{
+            "sd_model_checkpoint": "AbyssOrangeMix2_hard", // a anime, semi-realistic style model
+        },
+        DecodeAfterResult: true,
+    })
+    pif(err)
+
+    fmt.Println("Successfully decoded", len(response.DecodedImages), "images")
+    for idx, decoded := range response.DecodedImages {
+        file, err := os.Create(fmt.Sprint("override result", idx, ".png"))
+        pif(err)
+
+        file.Write(decoded)
+        file.Close()
+    }
+}
+
+func pif(err error) {
+    if err != nil {
+        panic(err)
+    }
+}
+```
+
+> Expected Output
+> > File named `override result0.png`
+
 ## Txt2Img with Additional Networks
 
 Text-To-Image with `Additional Networks` Extensions
@@ -157,6 +224,9 @@ func pif(err error) {
     }
 }
 ```
+
+> Expeceted Output
+> > Files named `result 0.png`, `result 1.png`, `result 2.png` and `result 3.png`
 
 ## Img2Img
 
