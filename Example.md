@@ -73,9 +73,9 @@ import (
     "fmt"
     "os"
 
-    "pg/webui-api"
-    "pg/webui-api/sampler"
-    "pg/webui-api/upscaler"
+    "github.com/Meonako/webui-api"
+    "github.com/Meonako/webui-api/sampler"
+    "github.com/Meonako/webui-api/upscaler"
 )
 
 func main() {
