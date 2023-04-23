@@ -107,7 +107,7 @@ func main() {
         HRUpscaler:        upscaler.R_ESRGAN_4x_PLUS_ANIME_6B,
         DenoisingStrength: 0.5,
         OverrideSettings: map[string]any{
-            "sd_model_checkpoint": "AbyssOrangeMix2_hard", // a anime, semi-realistic style model
+            "sd_model_checkpoint": "AbyssOrangeMix2_hard", // an anime, semi-realistic style model
         },
         DecodeAfterResult: true,
     })
