@@ -196,14 +196,20 @@ func main() {
             //     },
             // },
             // ---------------------------------------------------
-            scripts.ADD_NET: map[string]any{
+            scripts.ADD_NET: api.Opt{
                 "args": []any{
-                    true,
-                    false,
-                    "LoRA",
-                    "Asuna_Medium(4f210a6ad9fa)",
-                    0.6,
-                    0.6,
+                    true,  // Enable
+                    false, // Separate UNet/Text Encoder weights
+
+                    "LoRA",                       // Network module 1
+                    "Asuna_Medium(4f210a6ad9fa)", // Model 1
+                    0.6,                          // UNet Weight 1
+                    0.6,                          // TEnc Weight 1
+
+                    "LoRA",                                 // Network module 2
+                    "koreanDollLikeness_v10(e2e472c06607)", // Model 2
+                    0.6,                                    // UNet Weight 2
+                    0.6,                                    // TEnc Weight 2
                 },
             },
         },
